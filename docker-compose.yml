@@ -1,0 +1,25 @@
+services:
+  # OpenManus 邏輯容器
+  openmanus:
+    build: .
+    image: openmanus-test:latest
+    command: python run_flow.py
+    volumes:
+      # 映射整个项目目录到容器，本地修改立即生效
+      - ./:/app/OpenManus
+      # 缓存uv依赖包，避免重复下载
+      - uv_cache:/root/.cache/uv
+    environment:
+      - PYTHONUNBUFFERED=1
+    # 保持终端交互能力
+    tty: true
+    stdin_open: true
+    networks:
+      - agent-network
+
+networks:
+  agent-network:
+    driver: bridge
+
+volumes:
+  uv_cache:
